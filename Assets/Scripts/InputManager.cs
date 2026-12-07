@@ -2,13 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InputManager : MonoBehaviour
 {
     PlayerControls playerControls;
+    AnimatorManager animatorManager;
     public Vector2 moveInput;
+    private float moveAmount;
     public float verticalInput;
     public float horizontalInput;
+
+    private void Awake()
+    {
+        animatorManager = GetComponent<AnimatorManager>();
+    }
 
     private void OnEnable()
     {
@@ -29,15 +37,18 @@ public class InputManager : MonoBehaviour
 
     public void HandleAllInputs()
     {
-        HandleMoveInput();
+        HandleMovementInput();
         // HandleJumpInput
         // HandleActionInput...
     }
 
-    private void HandleMoveInput()
+    private void HandleMovementInput()
     {
         verticalInput = moveInput.y;
         horizontalInput = moveInput.x;
+
+        moveAmount = Mathf.Clamp01(Mathf.Abs(horizontalInput) + Mathf.Abs(verticalInput));
+        animatorManager.UpdateAnimatorsValue(0, moveAmount);
     }
 
 }
