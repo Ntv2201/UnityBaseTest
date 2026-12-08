@@ -121,4 +121,25 @@ public class PlayerLocomotion : MonoBehaviour
         transform.rotation = playerRotation;
     }
 
+    public void StopMovement()
+{
+    isJumping = false;
+    moveDirection = Vector3.zero;
+
+    if (playerRigidbody != null)
+    {
+        Vector3 vel = playerRigidbody.linearVelocity;
+        vel.x = 0f;
+        vel.z = 0f;
+        playerRigidbody.linearVelocity = vel;
+    }
+
+    if (animatorManager != null)
+    {
+        animatorManager.SetJumping(false);
+    }
+
+
+}
+
 }
