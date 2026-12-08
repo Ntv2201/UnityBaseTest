@@ -138,8 +138,6 @@ public class PlayerLocomotion : MonoBehaviour
     {
         animatorManager.SetJumping(false);
     }
-
-
 }
 
 }

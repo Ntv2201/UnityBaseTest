@@ -23,6 +23,8 @@ public class ButtonInteractable : Interactable
     {
         if (!CanInteract(interactor))
             return;
+            
+        base.Interact(interactor);
 
         nextInteractTime = Time.time + cooldown;
 
@@ -31,6 +33,5 @@ public class ButtonInteractable : Interactable
             canInteract = false;
         }
 
-        base.Interact(interactor);
     }
 }

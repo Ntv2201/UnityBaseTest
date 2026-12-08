@@ -8,6 +8,7 @@ public class ExtendablePlatform : MonoBehaviour
         Rotate,
         Scale
     }
+    
 
     [Header("Platform Settings")]
     public ExtendMode mode = ExtendMode.Slide;

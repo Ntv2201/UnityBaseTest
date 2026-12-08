@@ -31,7 +31,6 @@ public class CameraManager : MonoBehaviour
         targetTransform = FindAnyObjectByType<PlayerManager>().transform;
         cameraTransform = Camera.main.transform;
         defaultPosition = cameraTransform.localPosition.z;
-
     }
 
     public void HandleAllCameraMovement()
@@ -44,10 +43,8 @@ public class CameraManager : MonoBehaviour
     private void FollowTarget()
     {
         Vector3 targetPosition = Vector3.SmoothDamp(
-                                transform.position, 
-                                targetTransform.position, 
-                                ref cameraFollowVelocity, 
-                                followSpeed);
+                                    transform.position, targetTransform.position, 
+                                    ref cameraFollowVelocity, followSpeed);
 
         transform.position = targetPosition;
     }
@@ -77,7 +74,7 @@ public class CameraManager : MonoBehaviour
                             collisionLayer))
         {
             float distance = Vector3.Distance(cameraPivot.position, hit.point);
-            targetPosition =  -(distance - cameraCollisionRadius);
+            targetPosition = -(distance - cameraCollisionRadius);
         }
 
         if(Mathf.Abs(targetPosition) < minimumCollisionOffset)

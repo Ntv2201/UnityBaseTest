@@ -24,6 +24,7 @@ public class PlatformGroupController : MonoBehaviour
 
     public void ToggleAll()
     {
+        Debug.Log($"[PlatformGroup] ToggleAll called! Platforms count: {platforms.Count}");
         isGroupExtended = !isGroupExtended;
         StartSequence(isGroupExtended);
     }
