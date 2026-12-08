@@ -34,7 +34,7 @@ public class PlayerLocomotion : MonoBehaviour
         moveDirection = moveDirection * moveSpeed; ;
 
         Vector3 movementVelocity = moveDirection;
-        playerRigidbody.velocity = movementVelocity;
+        playerRigidbody.linearVelocity = movementVelocity;
 
     }
 

@@ -5,11 +5,13 @@ using UnityEngine;
 public class PlayerManager : MonoBehaviour
 {
     InputManager inputManager;
+    CameraManager cameraManager;
     PlayerLocomotion playerLocomotion;
     private void Awake()
     {
         inputManager = GetComponent<InputManager>();
-        playerLocomotion = GetComponent<PlayerLocomotion>();
+        playerLocomotion = GetComponent<PlayerLocomotion>();    
+        cameraManager = FindAnyObjectByType<CameraManager>();
     }
 
     private void Update()
@@ -20,5 +22,10 @@ public class PlayerManager : MonoBehaviour
     private void FixedUpdate()
     {
         playerLocomotion.HandleAllMovement();
+    }
+
+    private void LateUpdate()
+    {
+        cameraManager.HandleAllCameraMovement();
     }
 }
