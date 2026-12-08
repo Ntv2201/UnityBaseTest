@@ -2,15 +2,29 @@ using UnityEngine;
 
 public class AnimatorManager : MonoBehaviour
 {
-    Animator animator;
+    public Animator animator;
     int horizontal;
     int vertical;
+    int isJump;
+    int interact;
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
         horizontal = Animator.StringToHash("Horizontal");
         vertical = Animator.StringToHash("Vertical");
+        isJump = Animator.StringToHash("isJump");
+        interact = Animator.StringToHash("Interact");
+    }
+
+    public void SetJumping(bool jumping)
+    {
+        animator.SetBool(isJump, jumping);
+    }
+
+    public void PlayInteract()
+    {
+        animator.SetTrigger(interact);
     }
 
     public void UpdateAnimatorsValue(float horizontalMovement, float verticalMovement)

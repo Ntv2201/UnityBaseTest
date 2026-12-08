@@ -8,6 +8,8 @@ public class InputManager : MonoBehaviour
 {
     PlayerControls playerControls;
     AnimatorManager animatorManager;
+    PlayerLocomotion playerLocomotion;
+    PlayerInteraction playerInteraction;
 
     public Vector2 moveInput;
     public Vector2 cameraInput;
@@ -18,10 +20,14 @@ public class InputManager : MonoBehaviour
     private float moveAmount;
     public float verticalInput;
     public float horizontalInput;
+    public bool jumpInput;
+    public bool interactInput;
 
     private void Awake()
     {
         animatorManager = GetComponent<AnimatorManager>();
+        playerLocomotion = GetComponent<PlayerLocomotion>();
+        playerInteraction = GetComponent<PlayerInteraction>();
     }
 
     private void OnEnable()
@@ -32,6 +38,9 @@ public class InputManager : MonoBehaviour
 
             playerControls.PlayerMovement.Movement.performed += i => moveInput = i.ReadValue<Vector2>();
             playerControls.PlayerMovement.Camera.performed += i => cameraInput = i.ReadValue<Vector2>();
+
+            playerControls.PlayerActions.Jump.performed += i => jumpInput = true;
+            playerControls.PlayerActions.Interact.performed += i => interactInput = true;
         }
 
         playerControls.Enable();
@@ -45,8 +54,8 @@ public class InputManager : MonoBehaviour
     public void HandleAllInputs()
     {
         HandleMovementInput();
-        // HandleJumpInput
-        // HandleActionInput...
+        HandleJumpingInput();
+        HandleInteractInput();
     }
 
     private void HandleMovementInput()
@@ -59,6 +68,27 @@ public class InputManager : MonoBehaviour
 
         moveAmount = Mathf.Clamp01(Mathf.Abs(horizontalInput) + Mathf.Abs(verticalInput));
         animatorManager.UpdateAnimatorsValue(0, moveAmount);
+    }
+
+    private void HandleJumpingInput()
+    {
+        if (jumpInput)
+        {
+            jumpInput = false;
+            playerLocomotion.HandleJumping();
+        }
+    }
+
+    private void HandleInteractInput()
+    {
+        if (interactInput)
+        {
+            interactInput = false;
+            if (playerInteraction != null)
+            {
+                playerInteraction.TryInteract();
+            }
+        }
     }
 
 }

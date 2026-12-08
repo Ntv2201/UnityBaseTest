@@ -16,15 +16,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Jump",
-                    "type": "Button",
-                    "id": "fdc461f0-b74e-4047-bd95-d08c55d64a86",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "Camera",
                     "type": "PassThrough",
                     "id": "d65bf5d3-f76f-45b8-9305-a3527fd79bcf",
@@ -92,7 +83,44 @@
                 },
                 {
                     "name": "",
-                    "id": "7ba115bd-7a7b-41ec-a5a8-2aab3e605b22",
+                    "id": "4031f553-1bdb-49db-bd61-e300f529064c",
+                    "path": "<Mouse>/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Camera",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Player Actions",
+            "id": "36971f60-64af-41a6-a818-f2149ee6338a",
+            "actions": [
+                {
+                    "name": "Jump",
+                    "type": "Button",
+                    "id": "830c5ace-4a16-4b30-8b25-a47e855bec56",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "2e0f27bd-80a7-42f1-b460-882e3a70625b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "091c7a80-0f1a-4070-be8f-ce14f9ce13ae",
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
@@ -103,12 +131,12 @@
                 },
                 {
                     "name": "",
-                    "id": "4031f553-1bdb-49db-bd61-e300f529064c",
-                    "path": "<Mouse>/delta",
+                    "id": "94771813-e36e-4a11-901f-5027514d3a44",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Camera",
+                    "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
